@@ -1,6 +1,6 @@
 # Complete Beginner's Guide: Mobile OAuth 2.0, PKCE & DPoP Security
 
-A clear, step-by-step masterclass for developers, students, and interview candidates explaining how mobile applications securely authenticate users, defend against token theft using **PKCE** (RFC 7636) and **DPoP** (RFC 9449), handle hardware security enclaves, manage DPoP key rotation & nonces, and balance security vs. performance tradeoffs.
+A clear, step-by-step refresher explaining how mobile applications securely authenticate users, defend against token theft using **PKCE** (RFC 7636) and **DPoP** (RFC 9449), handle hardware security enclaves, manage DPoP key rotation & nonces, and balance security vs. performance tradeoffs.
 
 ---
 
@@ -8,10 +8,10 @@ A clear, step-by-step masterclass for developers, students, and interview candid
 
 In modern identity architectures based on OAuth 2.0 (RFC 6749) and OAuth for Native Apps (RFC 8252), applications are divided into two distinct trust categories:
 
-| Client Category | Environment | Can Keep Client Secrets? | Recommended Flow |
-| :--- | :--- | :--- | :--- |
-| **Confidential Clients** | Protected backend web servers running in secure data centers. | **Yes**: Client credentials stored in environment variables or vault hardware. | Authorization Code Flow with Client Secret & PKCE (RFC 9700). |
-| **Public Clients** | Native mobile apps (Android/iOS), desktop software, and Single-Page Apps (SPAs). | **No**: Distributed binary code can be decompiled, reverse-engineered, or hooked to extract embedded static secrets. | Authorization Code Flow with **PKCE** via System Browser. |
+| Client Category          | Environment                                                                      | Can Keep Client Secrets?                                                                                             | Recommended Flow |
+
+| **Confidential Clients** | Protected backend web servers running in secure data centers.                    | **Yes**: Client credentials stored in environment variables or vault hardware.                                       | Authorization Code Flow with Client Secret & PKCE (RFC 9700). |
+| **Public Clients**       | Native mobile apps (Android/iOS), desktop software, and Single-Page Apps (SPAs). | **No**: Distributed binary code can be decompiled, reverse-engineered, or hooked to extract embedded static secrets. | Authorization Code Flow with **PKCE** via System Browser. |
 
 ### Why Native Apps Are Public Clients
 Native applications ship compiled binaries (such as Android APK/AAB or iOS IPA packages) directly to end-user devices. Because developers do not control user hardware, any hardcoded client secret embedded within the app package can be extracted using automated static analysis or binary decompilers. Consequently, mobile apps must be treated as **public, untrusted clients**.
