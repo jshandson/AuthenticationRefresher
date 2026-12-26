@@ -251,18 +251,24 @@ The callback channel transfers the authorization code back from the browser to t
 
 ---
 
-## 10. Interview Memory Hack & Analogy
+## 10. Precise Architectural Isolation: The 3 Hardware &amp; Software Boundaries
 
-### The "Hotel Safe & Secret Claim Ticket" Analogy
+Rather than relying on flawed room metaphors that misrepresent OS internals, modern mobile authentication relies on **3 rigid hardware and software boundaries**:
 
-When explaining PKCE in a technical interview, use this intuitive mental model:
+### 1\. Kernel / MMU Boundary (Virtual Memory Sandboxing)
 
-1. **The Hotel Room (App RAM)**: You create a secret passkey (`code_verifier`) and keep it in your sandboxed hotel room. You create a fingerprint of it (`code_challenge`).
-2. **The Front Desk Check-In (`GET /authorize`)**: You hand the fingerprint (`code_challenge`) and session tag (`state`) to the hotel front desk (Authorization Server).
-3. **The Claim Ticket (`authorization_code`)**: After you log in, the front desk hands you a temporary claim ticket. If a thief grabs the ticket out of your hand in the lobby, **it is useless to them** because they don't have your room passkey.
-4. **The Vault Exchange (`POST /token`)**: You walk up to the vault, hand over your claim ticket, and present your secret room passkey (`code_verifier`). The server hashes your passkey, confirms it matches the fingerprint on file, and hands over your Access Tokens.
-5. **Secure Safe & Cleanup**: You store your Access Tokens inside your room's heavy metal safe (**Keychain / Keystore**) and throw away the temporary passkey.
+* **Mechanism**: Mobile operating systems (Android &amp; iOS) enforce process memory isolation using the CPU's Memory Management Unit (MMU) and virtual address page tables.
+* **Security Function**: Each application executes within its own isolated virtual address space. `code_verifier` lives strictly in your app's sandboxed RAM. Standard user applications literally lack physical RAM page mappings to read or inspect your app's memory address space.
 
+### 2\. OS Process Boundary (System Browser Isolation)
+
+* **Mechanism**: Following RFC 8252, user authentication takes place inside the **System Browser** (`ASWebAuthenticationSession` on iOS or Chrome Custom Tabs on Android), which runs as a completely separate system process.
+* **Security Function**: User credentials (passwords, 2FA codes, session cookies) are isolated within the system browser process. The host mobile application never sees or accesses user credentials—it only receives the authorization code via the verified OS callback.
+
+### 3\. Silicon / Hardware Boundary (Main CPU vs. Security Enclave)
+
+* **Mechanism**: Asymmetric keys used for DPoP and hardware token storage are generated and processed inside a physically separate silicon chip (**iOS Secure Enclave** or **Android StrongBox / TEE**).
+* **Security Function**: The Secure Enclave has dedicated RAM, its own isolated operating environment, and hardware cryptographic engines. Key operations occur strictly on the security processor; private keys never enter main CPU RAM, ensuring that even root-level kernel malware on the main CPU cannot exfiltrate private keys.
 ---
 
 ## 11. Reference Code Implementation (Android Kotlin)
