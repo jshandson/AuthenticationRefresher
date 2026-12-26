@@ -1,4 +1,4 @@
-# Complete Beginner's Guide: Mobile OAuth 2.0, PKCE & DPoP Security
+# Guide: Mobile OAuth 2.0, PKCE & DPoP Security
 
 A clear, step-by-step refresher explaining how mobile applications securely authenticate users, defend against token theft using **PKCE** (RFC 7636) and **DPoP** (RFC 9449), handle hardware security enclaves, manage DPoP key rotation & nonces, and balance security vs. performance tradeoffs.
 
